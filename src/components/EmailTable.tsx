@@ -34,6 +34,19 @@ const EmailTable = ({ emails, onEdit, onDelete }: EmailTableProps) => {
     return `${hour12}:${minutes} ${ampm}`;
   };
 
+  const getStatusClasses = (status: string) => {
+    switch (status.toLowerCase()) {
+      case "sent":
+        return "bg-green-100 text-green-800 border-green-200"; // Green for sent
+      case "pending":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200"; // Yellow for pending
+      case "failed":
+        return "bg-red-100 text-red-800 border-red-200"; // Red for failed
+      default:
+        return "bg-gray-100 text-gray-800 border-gray-200"; // Default for unknown status
+    }
+  };
+
   if (emails.length === 0) {
     return (
       <div className="bg-card rounded-xl border border-border p-8 text-center animate-fade-in">
@@ -94,9 +107,9 @@ const EmailTable = ({ emails, onEdit, onDelete }: EmailTableProps) => {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <Badge 
+                  <Badge
                     variant="secondary"
-                    className="bg-warning/10 text-warning border-warning/20"
+                    className={getStatusClasses(email.status)} // Dynamically apply classes
                   >
                     {email.status}
                   </Badge>

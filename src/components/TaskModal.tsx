@@ -9,8 +9,10 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription, // Added for accessibility
 } from "@/components/ui/dialog";
-import { Task } from "@/types";
+// Removed Select components as category and priority are no longer used
+import { Task } from "@/types"; // Removed TaskCategory and Priority
 import { toast } from "@/hooks/use-toast";
 
 interface TaskModalProps {
@@ -30,7 +32,8 @@ const TaskModal = ({
   const [timeline, setTimeline] = useState("");
   const [timelineTime, setTimelineTime] = useState("");
   const [note, setNote] = useState("");
-  const [remarks, setRemarks] = useState<"Completed" | "Pending">("Pending");
+  const [remarks, setRemarks] = useState(""); // Changed to string
+  // Removed category, priority, and isCompleted states
 
   useEffect(() => {
     if (editingTask) {
@@ -38,7 +41,8 @@ const TaskModal = ({
       setTimeline(editingTask.timeline);
       setTimelineTime(editingTask.timelineTime);
       setNote(editingTask.note);
-      setRemarks(editingTask.remarks);
+      setRemarks(editingTask.remarks); // Retained remarks
+      // Removed category, priority, and isCompleted from useEffect
     } else {
       resetForm();
     }
@@ -49,13 +53,14 @@ const TaskModal = ({
     setTimeline("");
     setTimelineTime("");
     setNote("");
-    setRemarks("Pending");
+    setRemarks(""); // Reset remarks
+    // Removed category, priority, and isCompleted from resetForm
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!action || !timeline || !timelineTime) {
+
+    if (!action || !timeline || !timelineTime) { // Simplified validation
       toast({
         title: "Validation Error",
         description: "Please fill in all required fields",
@@ -69,7 +74,8 @@ const TaskModal = ({
       timeline,
       timelineTime,
       note,
-      remarks,
+      remarks, // Included remarks
+      // Removed category, priority, and isCompleted from onSave
     });
 
     resetForm();
@@ -90,8 +96,13 @@ const TaskModal = ({
             </div>
             {editingTask ? "Edit Task" : "Add New Task"}
           </DialogTitle>
+          <DialogDescription>
+            {editingTask
+              ? "Edit the details of your task."
+              : "Add a new task to your schedule."}
+          </DialogDescription>
         </DialogHeader>
-        
+
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-2">
             <Label htmlFor="action">Action *</Label>
@@ -148,25 +159,17 @@ const TaskModal = ({
 
           <div className="space-y-2">
             <Label htmlFor="remarks">Remarks</Label>
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant={remarks === "Pending" ? "default" : "outline"}
-                onClick={() => setRemarks("Pending")}
-                className="flex-1"
-              >
-                Pending
-              </Button>
-              <Button
-                type="button"
-                variant={remarks === "Completed" ? "success" : "outline"}
-                onClick={() => setRemarks("Completed")}
-                className="flex-1"
-              >
-                Completed
-              </Button>
-            </div>
+            <Input
+              id="remarks"
+              value={remarks}
+              onChange={(e) => setRemarks(e.target.value)}
+              placeholder="Add any remarks..."
+              className="bg-background"
+            />
           </div>
+
+          {/* Removed Category and Priority Select components */}
+          {/* Removed Status section with Pending/Completed buttons */}
 
           <div className="flex gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">

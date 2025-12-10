@@ -16,17 +16,17 @@ export interface Task {
   timeline: string;
   timelineTime: string;
   note: string;
-  remarks: 'Completed' | 'Pending';
+  remarks: string;
 }
 
-export type EmailCategory = 
+export type EmailCategory =
   | 'Accreditation'
   | 'Meeting'
   | 'Task'
   | 'Follow-up'
   | 'Custom';
 
-export type TaskCategory = 
+export type TaskCategory =
   | 'Task'
   | 'Meeting'
   | 'Accreditation'
