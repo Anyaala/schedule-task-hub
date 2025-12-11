@@ -54,7 +54,8 @@ export class EmailsService {
   // ----------------------------------------------------------------------
   async sendScheduledEmail(email: ScheduledEmail) {
     try {
-      await this.mailerService.sendEmail(email.recipient, email.subject, email.message);
+      const formattedMessage = email.message.replace(/\n/g, '<br>'); // Convert newlines to <br> tags
+      await this.mailerService.sendEmail(email.recipient, email.subject, formattedMessage);
       await this.emailsRepository.update(email.id, { status: EmailStatus.SENT });
       this.logger.log(`Email sent to: ${email.recipient}`);
     } catch (error) {
